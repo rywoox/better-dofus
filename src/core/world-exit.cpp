@@ -5,6 +5,7 @@
 #include "ui/boss-achievements.hpp"
 #include "souls/soul-helper.hpp"
 #include "stats/stats-window.hpp"
+#include "metamob/trades-window.hpp"
 #include "treasure/treasure-launch.hpp"
 #include "ui/perf-overlay.hpp"
 #include "ui/preset-windows.hpp"
@@ -15,6 +16,7 @@ void CloseWindowsOffWorld() {
     RestorePerfOverlay();
     RestoreTreasurePanel();
     RestoreStatsWindow();
+    RestoreTradesWindow();
     RestorePresetWindows();
     CloseNotebookPanelOffWorld();
     CloseItemSearchOffWorld();

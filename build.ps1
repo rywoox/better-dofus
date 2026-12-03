@@ -1,6 +1,8 @@
 $ErrorActionPreference = 'Stop'
 $vswherePath = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
-$vsPath = & $vswherePath -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+# The build needs the compiler and the CMake and Ninja that come with it: a newer
+# Visual Studio installed without them must not be chosen.
+$vsPath = & $vswherePath -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 Microsoft.VisualStudio.Component.VC.CMake.Project -property installationPath
 if (!$vsPath) { throw 'Visual C++ build tools not found' }
 $vcvars = Join-Path $vsPath 'VC\Auxiliary\Build\vcvars64.bat'
 $buildEnvironment = & $env:ComSpec /d /c "`"$vcvars`" >nul && set"

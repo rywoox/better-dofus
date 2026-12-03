@@ -10,9 +10,26 @@ all game rights belong to Ankama. I do not know whether using this mod is
 allowed by Ankama's terms: a ban cannot be completely ruled out. Use it at
 your own risk; the software is provided "as is", without any warranty.
 
-BETTER DOFUS — Dofus Unity 3.7.14.18 — VERSION 2.15.3
+BETTER DOFUS — Dofus Unity 3.7.14.18 — VERSION 2.16.0
 
 INSTALLATION : double-clique sur BetterDofusLoader.exe, puis lance Dofus.
+
+VERSION 2.16.0 : ÉCHANGES METAMOB, DOUBLE-CLIC DU CARNET, « 1 % LOW »
+- Échanges Metamob : avec une clé Metamob enregistrée, un bouton (deux flèches) en
+  haut à droite ouvre une fenêtre qui liste les propositions d’échange reçues et
+  encore en attente : qui, depuis quand, ce que tu reçois et ce que tu donnes.
+  Relues chaque minute ; « Actualiser » relit tout de suite, « Ouvrir Metamob »
+  ouvre tes messages sur metamob.fr.
+- Le chat annonce chaque nouvelle proposition et, à la connexion, le nombre de
+  propositions en attente (lignes visibles de toi seul). Bouton « Notifications :
+  oui / non » dans la fenêtre.
+- Lecture seule : le mod n’accepte, ne refuse et n’envoie rien. Les propositions des
+  conversations archivées sur Metamob sont ignorées.
+- Carnet : les boutons d’une position sont dans l’ordre trajet, repère sur la carte,
+  copie ; un double-clic sur une position lance le trajet.
+- Performances : le cadre des FPS affiche aussi le « 10 % low » et le « 1 % low »,
+  les FPS des images les plus lentes des dernières secondes.
+- Nouveautés reprises de Dofus Enhanced 1.22.0 à 1.24.0, d’Altansar.
 
 VERSION 2.15.3 : DOFUS 3.7.14.18
 - Le mod suit la mise à jour de Dofus du 16 novembre 2026 (3.7.14.18). Aucune

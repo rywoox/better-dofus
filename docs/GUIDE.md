@@ -1,6 +1,6 @@
 # Guide détaillé (français)
 
-Mod expérimental pour **Dofus Unity 3.7.14.18**, version **2.15.3**.
+Mod expérimental pour **Dofus Unity 3.7.14.18**, version **2.16.0**.
 
 Miniatures au choix, animations à la carte, surbrillance, curseurs dans le style
 de Dofus, jauges à la verticale, aide à la capture d’âmes, trajets rapides
@@ -178,7 +178,8 @@ Les onglets **Positions**, **Notes** et **Messages** permettent de créer, modif
 et supprimer les entrées. Une position peut reprendre la carte actuelle ou des
 coordonnées saisies ; le monde se choisit dans une liste déroulante native
 alimentée par les mondes du jeu. Le trajet se lance d’un clic sur le bouton zaap
-de sa ligne. Un message s’envoie dans le chat avec le bouton d’envoi de sa
+de sa ligne, ou d’un double-clic sur la ligne ; ses boutons sont dans l’ordre
+trajet, repère sur la carte, copie. Un message s’envoie dans le chat avec le bouton d’envoi de sa
 ligne, par la fonction d’envoi du jeu elle-même (celle de la touche Entrée), sur
 le canal enregistré avec lui : actuel (celui du chat), Général, Équipe, Guilde,
 Alliance, Groupe, Commerce ou Recrutement. Ce canal se choisit dans le
@@ -836,6 +837,46 @@ avec la corbeille, elle reste valable sur Metamob : régénère-la sur le site p
 la révoquer. Les captures faites pendant que Metamob est injoignable sont
 renvoyées automatiquement pendant la session.
 
+## Échanges Metamob
+
+Avec une clé Metamob enregistrée (voir « Metamob »), un bouton **Échanges
+Metamob** (deux flèches) apparaît en haut à droite de l’écran, avec ceux du mod.
+Il ouvre une fenêtre du jeu, déplaçable et redimensionnable, qui liste les
+**propositions d’échange que d’autres joueurs t’ont envoyées** sur Metamob et
+qui attendent encore, la plus récente en premier :
+
+- qui la propose (son personnage à contacter et son serveur quand Metamob les
+  donne) et depuis quand ;
+- où elle en est : nouvelle, en attente de ta réponse, ou déjà appliquée d’un
+  côté ;
+- **Tu reçois** et **Tu donnes** : les monstres de chaque côté, avec leur
+  quantité. Les noms viennent de ta quête Ocre Dofus Unity ; sans cette quête,
+  un monstre est désigné par son numéro Metamob.
+
+La première ligne dit ce que la dernière lecture a trouvé, et pourquoi quand
+Metamob ne répond pas. Trois boutons :
+
+- **Actualiser** relit tout de suite (au plus une fois toutes les cinq
+  secondes) ; sinon les propositions sont relues seules chaque minute.
+- **Notifications : oui / non** (oui par défaut) : le chat t’écrit une ligne
+  pour chaque nouvelle proposition, par exemple « Metamob : nouvelle proposition
+  d’échange de « Bobby » : tu reçois 2 × Tofumanchou l’Empereur ; tu donnes
+  Tiwa’Missou le Gateux. », et à la connexion le nombre de propositions en
+  attente (rien s’il n’y en a pas). Ces lignes ne sont visibles que de toi.
+  Sur « non », les propositions ne sont lues que pendant que la fenêtre est
+  ouverte.
+- **Ouvrir Metamob** ouvre tes messages sur metamob.fr dans le navigateur.
+
+Les propositions d’une **conversation que tu as archivée** sur Metamob sont
+ignorées, comme sur le site : ni listées, ni comptées, ni annoncées dans le chat.
+Elles reviennent si la conversation redevient active.
+
+Le mod ne fait que lire : il **n’accepte, ne refuse et n’envoie jamais** de
+proposition, et ne marque rien comme lu. Tout cela se fait sur metamob.fr. Seules
+les 50 propositions les plus récentes sont listées. La fenêtre se ferme avec sa
+croix, son bouton, ou « Masquer le module » dans son menu ⋯ ; elle se ferme
+aussi à la déconnexion.
+
 ## Kralamoures dans le calendrier
 
 **Options → Better Dofus → Calendrier → Ouvertures Kralamoure dans le
@@ -877,7 +918,12 @@ cases sont décochées par défaut :
 - **Afficher les FPS et la mémoire** ajoute trois lignes, mises à jour deux fois
   par seconde. La première donne les images par seconde (FPS) et la durée d’une
   image : la moyenne sur la dernière seconde et, entre parenthèses, la plus
-  longue de cette seconde (un à-coup y reste visible une seconde). La deuxième
+  longue de cette seconde (un à-coup y reste visible une seconde). Dès que
+  100 images ont été mesurées (moins de deux secondes à 60 FPS), s’y ajoutent le
+  « 10 % low » et le « 1 % low », par exemple « 10 % low 52 · 1 % low 41 » :
+  les FPS correspondant à la durée moyenne des 10 % et des 1 % d’images les
+  plus lentes, parmi le millier de dernières images (sur 30 secondes au
+  plus). Plus ils sont proches des FPS, plus le jeu est fluide. La deuxième
   donne la mémoire vive occupée par le jeu (plage de travail) et sa mémoire
   privée. La troisième donne le tas géré, la mémoire des objets du jeu gérée par
   son ramasse-miettes (utilisée / réservée), et la part du processeur utilisée
