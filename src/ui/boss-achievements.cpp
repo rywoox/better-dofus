@@ -2,6 +2,7 @@
 #include "ui/boss-achievements-policy.hpp"
 #include "ui/item-search-policy.hpp"
 #include "ui/native-click.hpp"
+#include "appearance/context-display.hpp"
 #include "ui/native-style.hpp"
 #include "ui/tools-ui.hpp"
 #include "core/module.hpp"
@@ -1202,6 +1203,12 @@ void RefreshTooltip() {
 
 void InstallBossAchievements() {
     try {
+        // Its window is the soul panel's; its buttons are clicked through nativeClick; its header and body come from toolsUi.
+        if (!soul::PanelReady()) throw std::runtime_error("Soul panel unavailable");
+        if (!nativeClick::Available()) throw std::runtime_error("Native click unavailable");
+        if (!toolsUi::Available()) throw std::runtime_error("Tool panels unavailable");
+        // Its menu row is clicked through context-display's dispatch.
+        if (!ContextMenuCallbacksAvailable()) throw std::runtime_error("Context menu callbacks unavailable");
         const auto data = api.Class(DataImage, "Core.DataCenter", "DataCenterModule");
         achievementsRoot = api.FindVerified(data, "get_achievementsDataRoot", 0, 0x7ABBA0);
         monstersRoot = api.FindVerified(data, "get_monstersDataRoot", 0, 0x7B0BA0);
@@ -1338,6 +1345,7 @@ void InstallBossAchievements() {
         Log("MONSTER_TOOLTIP_READY");
     } catch (const std::exception& error) {
         Log(std::string("BOSS_ACHIEVEMENTS_UNAVAILABLE ") + error.what());
+        throw; // InstallFeature removes the hooks prepared so far
     }
 }
 

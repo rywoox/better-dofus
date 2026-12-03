@@ -169,6 +169,10 @@ void Create(Obj root) {
 }
 
 void InstallItemSearch() {
+    // Its window is the soul panel's; its buttons are clicked through nativeClick; its header and body come from toolsUi.
+    if (!soul::PanelReady()) throw std::runtime_error("Soul panel unavailable");
+    if (!nativeClick::Available()) throw std::runtime_error("Native click unavailable");
+    if (!toolsUi::Available()) throw std::runtime_error("Tool panels unavailable");
     unsubscribe = api.FindVerified(api.Class("Core.dll", "Core.Engine.Inputs.Events", "InputCustomEvent"), "UnSubscribe", 1, 0x20E65D0);
     soul::SetAuxiliaryPanelAction(Action); nativeClick::AddHandler(Action);
     toolsUi::Register(Key, "Recherche d’objets", IconMagnifier, [] { return wanted; }, [] { wanted = !wanted; return true; }, {},

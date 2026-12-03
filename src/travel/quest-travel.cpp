@@ -1,6 +1,7 @@
 #include "travel/quest-travel.hpp"
 #include "travel/chat-tp-links.hpp"
 #include "travel/chat-travel.hpp"
+#include "appearance/context-display.hpp"
 #include "core/module.hpp"
 #include "souls/soul-panel.hpp"
 #include <optional>
@@ -95,6 +96,9 @@ bool Clicked(Obj callback, Obj view) {
 
 void InstallQuestTravel() {
     try {
+        // Its row starts the mod's trip and is clicked through context-display's dispatch.
+        if (!ChatTravelAvailable()) throw std::runtime_error("Chat travel unavailable");
+        if (!ContextMenuCallbacksAvailable()) throw std::runtime_error("Context menu callbacks unavailable");
         const auto objective = api.Class(DataImage, "Core.DataCenter.Metadata.Quest", "QuestObjectiveData");
         Field(objective, "id", 16); Field(objective, "typeId", 24); Field(objective, "coords", 40); Field(objective, "mapId", 48);
         const auto info = api.Class(DataImage, WorldSpace, "MapInformationData");
@@ -104,11 +108,12 @@ void InstallQuestTravel() {
         worldOf = api.FindVerified(api.Class(DataImage, WorldSpace, "SubAreaData"), "get_worldmapId", 0, 0x7C27C0);
         currentMap = api.FindVerified(api.Class("Core.dll", "", "esg"), "zeo", 0, 0x18516B0);
         append = api.FindVerified(api.Class("Core.dll", "Core.UILogic.Components.ContextMenu", "DofusContextualMenu"), "AppendDefaultItem", 13, 0x16C8650);
-        soul::SetAuxiliaryPanelMenus(NoPopulate, Clicked);
         AddHook(api.FindVerified(api.Class("Core.dll", "Core.UILogic.Quest", "QuestList"), "ObjectiveContextMenuBuilder", 2, BuilderRva), BuilderRva,
             reinterpret_cast<void*>(&BuilderHook), reinterpret_cast<void**>(&originalBuilder));
+        soul::SetAuxiliaryPanelMenus(NoPopulate, Clicked);
         Log("QUEST_TRAVEL_READY");
     } catch (const std::exception& error) {
         Log(std::string("QUEST_TRAVEL_UNAVAILABLE ") + error.what());
+        throw; // InstallFeature removes the hooks prepared so far
     }
 }

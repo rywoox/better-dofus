@@ -405,6 +405,8 @@ void DrawBadges() {
 void InstallMonsterTarget() {
     if (installed) return;
     try {
+        // The bestiary rows' button is clicked through nativeClick.
+        if (!nativeClick::Available()) throw std::runtime_error("Native click unavailable");
         monsterGlow::InstallEntities();
         visualClass = api.Class(Ui, UiSpace, "VisualElement");
         api.FindVerified(visualClass, "Insert", 2, 0x55ACEF0); api.FindVerified(visualClass, "IndexOf", 1, 0x55ACD90);
@@ -455,14 +457,14 @@ void InstallMonsterTarget() {
         const auto extensions = api.Class(Ui, UiSpace, "VisualElementExtensions");
         addManipulator = api.FindVerified(extensions, "AddManipulator", 2, 0x563CDD0);
         removeManipulator = api.FindVerified(extensions, "RemoveManipulator", 2, 0x563E270);
-        nativeClick::AddHandler(&RowClicked);
         AddHook(api.FindVerified(tab, "RefreshMonsterDetails", 1, 0x155C3D0), 0x155C3D0, reinterpret_cast<void*>(&RefreshHook), reinterpret_cast<void**>(&originalRefresh));
+        nativeClick::AddHandler(&RowClicked);
         installed = true;
         Log("MONSTER_TARGET_READY targets=" + std::to_string(module ? module->settings.targetMonsters.size() : 0));
-    } catch (const std::exception& error) { Log(std::string("MONSTER_TARGET_UNAVAILABLE ") + error.what()); }
+    } catch (const std::exception& error) { Log(std::string("MONSTER_TARGET_UNAVAILABLE ") + error.what()); throw; }
 }
 void TickMonsterTarget() {
-    if (!Session()) return;
+    if (!installed || !Session()) return;
     try {
         PollCheckbox();
         if (module->settings.targetMonsters.empty() || module->InCombat()) {

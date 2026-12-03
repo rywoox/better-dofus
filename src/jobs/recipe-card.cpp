@@ -287,6 +287,8 @@ template <size_t... I> void HookMessages(std::index_sequence<I...>) {
 
 void InstallRecipeCard() {
     try {
+        // The card's buttons are clicked through nativeClick.
+        if (!nativeClick::Available()) throw std::runtime_error("Native click unavailable");
         recipeNative::Install();
         const auto builder = api.Class("Core.dll", Builders, "ItemTooltipBuilder");
         tooltipFactory = api.FindVerified(builder, "CreateItemTooltip", 4, 0x1601F40);
@@ -311,12 +313,13 @@ void InstallRecipeCard() {
         api.FindVerified(tooltipServiceClass, "bfpo", 1, 0x1EDA940);
         const auto message = api.Class("Core.dll", "", "bfz");
         api.FindVerified(message, "rwq", 0, 0x68E2B0);
-        nativeClick::AddHandler(CardAction);
         HookMessages(std::make_index_sequence<2>{});
         AddHook(api.FindVerified(builder, "SetupViewWithContent", 0, 0x1608A20), 0x1608A20, reinterpret_cast<void*>(&SetupHook), reinterpret_cast<void**>(&originalSetup));
         AddHook(api.FindVerified(builder, "SetItemPrices", 0, 0x1605510), 0x1605510, reinterpret_cast<void*>(&PricesHook), reinterpret_cast<void**>(&originalPrices));
+        nativeClick::AddHandler(CardAction);
         Log("RECIPE_CARD_READY");
     } catch (const std::exception& error) {
         Log(std::string("RECIPE_CARD_UNAVAILABLE ") + error.what());
+        throw; // InstallFeature removes the hooks prepared so far
     }
 }

@@ -58,6 +58,14 @@
   Validate method signatures, field
   layouts and interior callsites against that exact build before publication.
   The updater distributes a port; it does not generate one.
+- Each feature installs alone: `Worker` (`src/core/module.cpp`) calls it through
+  `InstallFeature("name", ...)`, which removes the hooks a failed installation
+  prepared and logs `FEATURE_DISABLED name reason`. A feature therefore sets its
+  own flag as the last statement of its installation and keeps every other way
+  in (tick, restore, callback, public function) neutral while the flag is
+  false; one that builds on another asks that one's `...Available()` and
+  refuses to install without it. An installation that logs its own
+  `..._UNAVAILABLE` line throws again afterwards, so that its hooks are removed.
 - Every native method goes through a 16-byte guard in `src/core/signatures.hpp`
   and `FindVerified`; every native field through a checked offset.
 - Do not click, type, focus, inject into, terminate or restart an already open

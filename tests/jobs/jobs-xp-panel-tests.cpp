@@ -258,7 +258,7 @@ void AddHook(managed::Method,uintptr_t rva,void*,void** original){
     else if(rva==0x2A91190)*original=reinterpret_cast<void*>(fixture::NativeSwitch);
     else throw std::runtime_error("Unexpected hook");
 }
-namespace soul {void SetAuxiliaryPanelAction(bool(*fn)(managed::Obj)){fixture::action=fn;}}
+namespace soul {void SetAuxiliaryPanelAction(bool(*fn)(managed::Obj)){fixture::action=fn;}bool PanelReady(){return true;}}
 namespace recipeNative {
 fixture_stock_t fixtureStock;
 int64_t AveragePrice(int item){return item==1?100:0;}

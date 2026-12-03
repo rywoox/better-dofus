@@ -161,5 +161,5 @@ void InstallAuctionHouseSelect() {
         AddHook(api.FindVerified(line, "OnCheckboxValueChanged", 1, 0x2861EA0), 0x2861EA0, reinterpret_cast<void*>(&ValueHook), reinterpret_cast<void**>(&originalValue));
         installed = true;
         Log("AUCTION_SELECT_READY");
-    } catch (const std::exception& error) { Log(std::string("AUCTION_SELECT_UNAVAILABLE ") + error.what()); }
+    } catch (const std::exception& error) { Log(std::string("AUCTION_SELECT_UNAVAILABLE ") + error.what()); throw; }
 }

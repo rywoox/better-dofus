@@ -493,6 +493,10 @@ int CraftListCount(int item) {
 
 void InstallCraftList() {
     try {
+        // Its window is the soul panel's; its buttons are clicked through nativeClick; its header and body come from toolsUi.
+        if (!soul::PanelReady()) throw std::runtime_error("Soul panel unavailable");
+        if (!nativeClick::Available()) throw std::runtime_error("Native click unavailable");
+        if (!toolsUi::Available()) throw std::runtime_error("Tool panels unavailable");
         unsubscribe = api.FindVerified(api.Class("Core.dll", "Core.Engine.Inputs.Events", "InputCustomEvent"), "UnSubscribe", 1, 0x20E65D0);
         createItem = api.FindVerified(api.Class("Core.dll", "", "mc"), "ohc", 5, 0x2935200);
         selectMessage = api.Class("Core.dll", "", "bjy");
@@ -516,6 +520,7 @@ void InstallCraftList() {
         Log("CRAFT_LIST_READY crafts=" + std::to_string(list.entries.size()));
     } catch (const std::exception& error) {
         Log(std::string("CRAFT_LIST_UNAVAILABLE ") + error.what());
+        throw; // InstallFeature removes the hooks prepared so far
     }
 }
 

@@ -103,6 +103,7 @@ endfunction()
 # Core, loader and updater.
 dofus_test(OfflineTests tests/core/offline-tests.cpp src/core/settings.cpp src/core/common.cpp LIBS bcrypt minhook)
 dofus_test(RuntimeTests tests/core/runtime-tests.cpp src/core/runtime.cpp src/core/common.cpp LIBS bcrypt)
+dofus_test(FeatureInstallTests tests/core/feature-install-tests.cpp)
 dofus_test(WorldExitTests tests/core/world-exit-tests.cpp src/core/world-exit.cpp)
 dofus_test(ReloginGuardTests tests/core/relogin-guard-tests.cpp)
 dofus_test(ReleasePolicyTests tests/core/release-policy-tests.cpp src/core/common.cpp LIBS bcrypt advapi32)

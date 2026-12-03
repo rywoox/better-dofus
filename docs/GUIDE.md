@@ -1,6 +1,6 @@
 # Guide détaillé (français)
 
-Mod expérimental pour **Dofus Unity 3.7.14.18**, version **2.16.0**.
+Mod expérimental pour **Dofus Unity 3.7.14.18**, version **2.17.0**.
 
 Miniatures au choix, animations à la carte, surbrillance, curseurs dans le style
 de Dofus, jauges à la verticale, aide à la capture d’âmes, trajets rapides
@@ -76,6 +76,9 @@ Pour vérifier les mises à jour sans charger quoi que ce soit dans le jeu :
 ```
 
 Les diagnostics sont dans `autoload.log`, puis `module.log` après chargement.
+Chaque fonction du mod s’installe seule : celle qui ne retrouve pas dans le jeu ce
+dont elle a besoin reste désactivée sans toucher au jeu (ligne `FEATURE_DISABLED`
+de `module.log`, avec son nom et la raison), et les autres démarrent normalement.
 L’onglet des options s’appelle **Better Dofus**, en blocs par sujet :
 Apparence, Animations, Surbrillance, Curseur, Jauges, Affichages enregistrés,
 Cartes, Carnet, Chasse au trésor, Déplacements, Pierre d’âme (avec Metamob),
