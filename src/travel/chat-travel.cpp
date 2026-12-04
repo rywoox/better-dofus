@@ -169,6 +169,7 @@ void RequestTeleport(int source,int64_t map,int price) {
         Cancel("session changed before teleport"); return;
     }
     journey.Teleport(map,GetTickCount64()); freshList.reset(); freshSource=-1;
+    if (module && map > 0) module->preloadHintMap = map;
     api.Invoke(teleport,teleports.get(),{request.get()});
     Log("CHAT_TRAVEL teleport requested; awaiting confirmed arrival");
     Notice(teleportOnly ? "téléportation demandée vers le zaap choisi." : "téléportation demandée ; le trajet continuera après l'arrivée.");
@@ -257,6 +258,7 @@ void QuoteDirect(const chat_travel::Destination& selected) {
     api.Invoke(quoteCtor,request.get(),{&quotedMap});
     quotedCost=-1; quoteReceived=false;
     journey.Quote(GetTickCount64()); // Set the pending map before any synchronous native callback.
+    if (module && quotedMap > 0) module->preloadHintMap = quotedMap;
     api.Invoke(quote,cartography.get(),{request.get()});
     Log("CHAT_TRAVEL direct zaap price requested; no Havenbag entry");
 }
